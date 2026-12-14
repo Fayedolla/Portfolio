@@ -57,12 +57,15 @@ export default function DemoSvgFollowScroll() {
     damping: 30,
     restDelta: 0.001,
   });
-
   return (
-    <div className="skiper19-stage relative h-[350vh] w-full overflow-x-hidden bg-white">
-      <div className="skiper19-copy"><h1>Systems that<br/>follow the<br/><span>problem.</span></h1><p>Scroll down to follow the system</p></div>
-      <LinePath className="absolute inset-0" scrollYProgress={smoothProgress} />
-    </div>
+    <>
+      <section className="skiper19-intro" aria-label="Portfolio introduction">
+        <div className="skiper19-copy"><h1>Systems that<br/>follow the<br/><span>problem.</span></h1><p>Scroll down to follow the system</p></div>
+      </section>
+      <div className="skiper19-scroll-layer" aria-hidden="true">
+        <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={smoothProgress} />
+      </div>
+    </>
   );
 }
 
