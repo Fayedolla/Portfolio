@@ -4,7 +4,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 type LinePathProps = {
   className: string;
@@ -41,20 +41,10 @@ export function LinePath({ className, scrollYProgress }: LinePathProps) {
 
 export default function DemoSvgFollowScroll() {
   const { scrollYProgress } = useScroll();
-  const [pageHeight, setPageHeight] = useState(0);
-
-  useEffect(() => {
-    const measure = () => setPageHeight(document.documentElement.scrollHeight);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(document.documentElement);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div className="svg-follow-scroll-page" style={{ height: pageHeight || "100vh" }} aria-hidden="true">
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1278 2319" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path className="scribble-base" d={strokePath} /></svg>
-      <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={scrollYProgress} />
+    <div className="skiper19-stage relative h-[350vh] w-full">
+      <div className="skiper19-copy"><h1>Systems that<br/>follow the<br/><span>problem.</span></h1><p>Scroll down to follow the system</p></div>
+      <LinePath className="absolute inset-0" scrollYProgress={scrollYProgress} />
     </div>
   );
 }
