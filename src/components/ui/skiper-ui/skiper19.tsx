@@ -42,8 +42,8 @@ export default function DemoSvgFollowScroll() {
   const { scrollYProgress } = useScroll();
 
   return (
-    <div className="relative h-[350vh] w-full bg-white">
-      <LinePath className="absolute inset-0" scrollYProgress={scrollYProgress} />
+    <div className="svg-follow-scroll-page" aria-hidden="true">
+      <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={scrollYProgress} />
     </div>
   );
 }
