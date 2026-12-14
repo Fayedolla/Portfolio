@@ -1,3 +1,4 @@
+@import "tailwindcss";
 /* Systems blueprint design tokens */
 :root{--bg:#f2efeb;--surface:#fffdf9;--surface-strong:#e9e5df;--text:#151817;--muted:#5d6860;--line:#c9c4bd;--accent:#5c8d16;--ink:#ffffff;--display:"Syne","Arial Black",sans-serif;--body:"DM Sans",Arial,sans-serif;--mono:"Space Mono",Consolas,monospace;--max:70rem;--s1:.5rem;--s2:.75rem;--s3:1rem;--s4:1.5rem;--s5:2rem;--s6:3rem;--s7:5rem;--s8:7rem}
 :root[data-theme="dark"]{--bg:#151817;--surface:#1d2220;--surface-strong:#252c29;--text:#f2f0e8;--muted:#a8b0aa;--line:#34403a;--accent:#c7f36b;--ink:#10140f}

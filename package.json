@@ -1,0 +1,25 @@
+{
+  "name": "ahmed-fayed-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "latest",
+    "autoprefixer": "^10.7.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "latest",
+    "vite": "latest"
+  }
+}
