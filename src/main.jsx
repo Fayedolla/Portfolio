@@ -2,7 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Link001, Link002 } from './components/ui/skiper-ui/skiper40';
 import { ThemeToggleButton } from './components/ui/skiper-ui/skiper26';
-import { Skiper19 } from './components/ui/skiper-ui/skiper19';
+import DemoSvgFollowScroll from './components/ui/skiper-ui/skiper19';
+const Skiper19 = DemoSvgFollowScroll;
 import { ThemeProvider } from 'next-themes';
 import '../css/styles.css';
 

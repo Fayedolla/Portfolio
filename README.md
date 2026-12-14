@@ -10,4 +10,6 @@ React + Vite portfolio using the Skiper40 shadcn registry component for animated
 
 For local development, run `npm run dev`.
 
+The scroll-stroke component is available at `src/components/ui/skiper-ui/skiper19.tsx`. Install its dependency with `pnpm add framer-motion` when using it in another project.
+
 Before publishing, replace the TODO placeholders with verified contact details, metrics, project facts, and links. Add the real file at `assets/Ahmed_Fayed_CV.pdf`.
