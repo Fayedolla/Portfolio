@@ -37,16 +37,19 @@ export function LinePath({
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <motion.path
-        d={strokePath}
-        stroke={color}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{
-          pathLength: prefersReducedMotion ? 1 : pathLength,
-        }}
-      />
+      <g className="skiper19-path-geometry">
+        <motion.path
+          className="skiper19-stroke"
+          d={strokePath}
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{
+            pathLength: prefersReducedMotion ? 1 : pathLength,
+          }}
+        />
+      </g>
     </svg>
   );
 }
