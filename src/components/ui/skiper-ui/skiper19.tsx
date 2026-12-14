@@ -1,9 +1,10 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import React from 'react';
+import React, { useRef } from 'react';
 
 export function Skiper19() {
-  const { scrollYProgress } = useScroll();
-  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const path = 'M80 0C12 120 92 180 24 310C-20 395 88 470 42 610C8 710 93 810 25 940C-16 1020 92 1105 34 1240C-5 1335 94 1410 30 1540C-18 1640 92 1735 28 1870C-8 1960 88 2070 35 2200C-4 2300 95 2420 20 2550C-20 2640 91 2760 36 2880C0 2970 90 3100 25 3240C-15 3340 90 3460 30 3600C-8 3690 95 3820 42 4000';
-  return <div className="page-scribble" aria-hidden="true"><svg viewBox="0 0 100 4000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path className="scribble-track" d={path}/><motion.path className="scribble-draw" pathLength={pathLength} d={path}/></svg></div>;
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const pathLength = useTransform(scrollYProgress, [0, 0.9], [0.08, 1]);
+  const path = 'M760 40C560 100 760 170 560 235C350 300 720 345 470 425C220 505 510 575 250 675C80 740 330 835 170 980';
+  return <section ref={ref} className="stroke-stage" aria-labelledby="stroke-title"><div className="stroke-sticky"><div className="stroke-copy"><h2 id="stroke-title">Systems that<br/><span>follow the problem.</span></h2><p>Backend infrastructure and AI pipelines, shaped by the work they need to do.</p></div><svg className="stroke-art" viewBox="0 0 1000 1000" role="img" aria-label="A lime stroke drawing behind the portfolio introduction" xmlns="http://www.w3.org/2000/svg"><path className="stroke-track" d={path}/><motion.path className="stroke-draw" pathLength={pathLength} d={path}/></svg><p className="stroke-prompt">Scroll to follow the system ↓</p></div></section>;
 }
