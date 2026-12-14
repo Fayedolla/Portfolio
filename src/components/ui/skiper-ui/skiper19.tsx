@@ -2,7 +2,7 @@
 
 // Inspired by Skiper UI (skiper-ui.com), original effect from comgio.ai
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import React, { useEffect, useState } from "react";
 
@@ -22,7 +22,8 @@ export function LinePath({
   strokeWidth = 20,
 }: LinePathProps) {
   const prefersReducedMotion = useReducedMotion();
-  const strokeOpacity = useTransform(scrollYProgress, [0, 0.002], [0, 1]);
+  const startLength = 0.5;
+  const pathLength = useTransform(scrollYProgress, [0, 1], [startLength, 1]);
 
   return (
     <svg
@@ -43,8 +44,7 @@ export function LinePath({
         strokeLinecap="round"
         strokeLinejoin="round"
         style={{
-          pathLength: prefersReducedMotion ? 1 : scrollYProgress,
-          opacity: prefersReducedMotion ? 1 : strokeOpacity,
+          pathLength: prefersReducedMotion ? 1 : pathLength,
         }}
       />
     </svg>
@@ -53,11 +53,6 @@ export function LinePath({
 
 export default function DemoSvgFollowScroll() {
   const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
   const [pageHeight, setPageHeight] = useState(0);
 
   useEffect(() => {
@@ -79,10 +74,7 @@ export default function DemoSvgFollowScroll() {
       </section>
       <div className="skiper19-scroll-layer" style={{ height: pageHeight || "100vh" }} aria-hidden="true">
         <div className="skiper19-path-plane" style={{ height: pageHeight ? `${pageHeight * 2319 / 2668}px` : "100vh" }}>
-          <svg className="absolute inset-0 h-full w-full pointer-events-none" viewBox="0 0 1278 2319" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d={strokePath} stroke="#C2F84F" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" opacity="0.18" />
-          </svg>
-          <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={smoothProgress} />
+          <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={scrollYProgress} />
         </div>
       </div>
     </>
