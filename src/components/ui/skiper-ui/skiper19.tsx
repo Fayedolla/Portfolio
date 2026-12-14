@@ -15,7 +15,7 @@ const strokePath = "M876.605 394.131C788.982 335.917 696.198 358.139 691.836 416
 
 export function LinePath({ className, scrollYProgress }: LinePathProps) {
   const pathLength = useTransform(scrollYProgress, [0, 1], [0.5, 1]);
-  const strokeDashoffset = useTransform(pathLength, (value) => 1 - value);
+  const strokeDashoffset = useTransform(scrollYProgress, [0, 1], [0, -1]);
 
   return (
     <svg
@@ -31,8 +31,9 @@ export function LinePath({ className, scrollYProgress }: LinePathProps) {
       <motion.path
         d={strokePath}
         stroke="#C2F84F"
-        strokeWidth="20"
-        style={{ pathLength, strokeDashoffset }}
+        strokeWidth="12"
+        strokeDasharray="0.16 0.84"
+        style={{ pathLength: 1, strokeDashoffset }}
       />
     </svg>
   );
