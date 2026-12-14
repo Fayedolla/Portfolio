@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GripHorizontal } from "lucide-react";
+import { GripHorizontal, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import React, { useCallback, useEffect, useState } from "react";
 
@@ -624,7 +624,11 @@ export const ThemeToggleButton = ({
       aria-label="Toggle theme"
     >
       <span className="sr-only">Toggle theme</span>
-      <svg viewBox="0 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <motion.span animate={{ rotate: isDark ? 0 : -18 }} transition={{ ease: "easeInOut", duration: 0.35 }} aria-hidden="true">
+        {isDark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+      </motion.span>
+      {/* The original Skiper26 SVG is intentionally replaced with semantic sun/moon icons. */}
+      <svg className="skiper26-icon-fallback" viewBox="0 240" fill="none" xmlns="http://www.w3.org/2000/svg">
         <motion.g
           animate={{ rotate: isDark ? -180 : 0 }}
           transition={{ ease: "easeInOut", duration: 0.5 }}
