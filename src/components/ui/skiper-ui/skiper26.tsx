@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { GripHorizontal, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -612,15 +612,25 @@ export const ThemeToggleButton = ({
     blur,
     gifUrl,
   });
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const handleToggle = () => {
+    const rect = buttonRef.current?.getBoundingClientRect();
+    if (rect) {
+      document.documentElement.style.setProperty("--theme-origin-x", `${rect.left + rect.width / 2}px`);
+      document.documentElement.style.setProperty("--theme-origin-y", `${rect.top + rect.height / 2}px`);
+    }
+    toggleTheme();
+  };
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       className={cn(
         "size-10 cursor-pointer rounded-full bg-black p-0 transition-all duration-300 active:scale-95",
         className,
       )}
-      onClick={toggleTheme}
+      onClick={handleToggle}
       aria-label="Toggle theme"
     >
       <span className="sr-only">Toggle theme</span>
@@ -1116,7 +1126,7 @@ export const createAnimation = (
       }
     };
 
-    const clipPosition = getClipPathPosition(start);
+    const clipPosition = "var(--theme-origin-x) var(--theme-origin-y)";
 
     return {
       name: `${variant}-${start}${blur ? "-blur" : ""}`,
