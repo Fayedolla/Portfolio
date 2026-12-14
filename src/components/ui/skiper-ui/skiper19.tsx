@@ -4,7 +4,7 @@
 
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import type { MotionValue } from "framer-motion";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 type LinePathProps = {
   className?: string;
@@ -33,6 +33,7 @@ export function LinePath({
       fill="none"
       overflow="visible"
       xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
       aria-hidden="true"
     >
       <motion.path
@@ -57,13 +58,32 @@ export default function DemoSvgFollowScroll() {
     damping: 30,
     restDelta: 0.001,
   });
+  const [pageHeight, setPageHeight] = useState(0);
+
+  useEffect(() => {
+    const updatePageHeight = () => setPageHeight(document.documentElement.scrollHeight);
+    updatePageHeight();
+    const observer = new ResizeObserver(updatePageHeight);
+    observer.observe(document.documentElement);
+    window.addEventListener("resize", updatePageHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updatePageHeight);
+    };
+  }, []);
+
   return (
     <>
       <section className="skiper19-intro" aria-label="Portfolio introduction">
         <div className="skiper19-copy"><h1>Systems that<br/>follow the<br/><span>problem.</span></h1><p>Scroll down to follow the system</p></div>
       </section>
-      <div className="skiper19-scroll-layer" aria-hidden="true">
-        <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={smoothProgress} />
+      <div className="skiper19-scroll-layer" style={{ height: pageHeight || "100vh" }} aria-hidden="true">
+        <div className="skiper19-path-plane" style={{ height: pageHeight ? `${pageHeight * 2319 / 2668}px` : "100vh" }}>
+          <svg className="absolute inset-0 h-full w-full pointer-events-none" viewBox="0 0 1278 2319" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d={strokePath} stroke="#C2F84F" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" opacity="0.18" />
+          </svg>
+          <LinePath className="absolute inset-0 h-full w-full" scrollYProgress={smoothProgress} />
+        </div>
       </div>
     </>
   );
