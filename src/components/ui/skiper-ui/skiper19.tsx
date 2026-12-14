@@ -59,10 +59,18 @@ export default function DemoSvgFollowScroll() {
   const [pageHeight, setPageHeight] = useState(0);
 
   useEffect(() => {
-    const updatePageHeight = () => setPageHeight(document.documentElement.scrollHeight);
+    const footer = document.querySelector<HTMLElement>(".site-footer");
+    const updatePageHeight = () => {
+      const footerBottom = footer
+        ? footer.getBoundingClientRect().bottom + window.scrollY
+        : document.documentElement.scrollHeight;
+      setPageHeight(Math.ceil(footerBottom));
+    };
+
     updatePageHeight();
     const observer = new ResizeObserver(updatePageHeight);
     observer.observe(document.documentElement);
+    if (footer) observer.observe(footer);
     window.addEventListener("resize", updatePageHeight);
     return () => {
       observer.disconnect();
