@@ -18,6 +18,4 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 .site-header,main,.site-footer{position:relative;z-index:1}
 .skiper19-scroll-layer{position:absolute;inset:0 auto auto 0;width:100%;z-index:0;pointer-events:none}.skiper19-path-plane{position:absolute;inset:0 auto auto 0;width:100%}
 @media (max-width:767px){body,:root:not([data-theme="dark"]) body{background-attachment:scroll}}
-@keyframes skiper30-parallax{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--skiper30-travel,0px),0)}}
-@supports (animation-timeline:view()){.skiper30-gallery{view-timeline-name:--skiper30-gallery;view-timeline-axis:block}.skiper30-col-gpu{animation:skiper30-parallax linear both;animation-timeline:--skiper30-gallery;animation-range:entry 0% exit 100%}}
-@media (prefers-reduced-motion:reduce){.skiper30-col-gpu{animation:none!important;transform:none!important}}
+.Carousal_002{padding-bottom:44px!important}.Carousal_002 .swiper-pagination-bullet{background:var(--muted);opacity:.45}.Carousal_002 .swiper-pagination-bullet-active{background:var(--accent);opacity:1}
