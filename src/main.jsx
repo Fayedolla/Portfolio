@@ -26,6 +26,9 @@ function Header() {
           <Link001 href="#work">Work</Link001>
           <Link001 href="#approach">Approach</Link001>
           <Link001 href="#contact">Contact</Link001>
+          <a className="resume-button" href="./assets/Ahmed_Fayed_CV.pdf" download aria-label="Download resume PDF">
+            Resume <span aria-hidden="true">↓</span>
+          </a>
         </nav>
       </header>
       <Skiper19 />

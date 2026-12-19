@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "../../../lib/utils.js";
 
 const Skiper40 = () => {
   return (
@@ -66,9 +66,9 @@ const Link001 = ({
     >
       {children}
       <svg
-        className="ml-[0.3em] mt-[0em] size-[0.55em] translate-y-1 opacity-0 transition-all duration-300 [motion-reduce:transition-none] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+        className="animated-link-arrow"
         fill="none"
-        viewBox="0 10"
+        viewBox="0 0 10.5 10.5"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
@@ -106,9 +106,9 @@ const Link002 = ({
     >
       {children}
       <svg
-        className="ml-[0.3em] mt-[0em] size-[0.55em] translate-y-1 opacity-0 transition-all duration-300 [motion-reduce:transition-none] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+        className="animated-link-arrow"
         fill="none"
-        viewBox="0 10"
+        viewBox="0 0 10.5 10.5"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
@@ -146,9 +146,9 @@ const Link003 = ({
     >
       {children}
       <svg
-        className="ml-[0.3em] mt-[0em] size-[0.55em] translate-y-1 opacity-0 transition-all duration-300 [motion-reduce:transition-none] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none"
+        className="animated-link-arrow"
         fill="none"
-        viewBox="0 10"
+        viewBox="0 0 10.5 10.5"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
@@ -187,9 +187,9 @@ const Link004 = ({
     >
       {children}
       <svg
-        className="z-0 ml-[0.6em] mt-[0em] size-[0.55em] translate-y-1 opacity-0 transition-all duration-300 [motion-reduce:transition-none] group-hover:translate-y-0 group-hover:rotate-45 group-hover:opacity-100 motion-reduce:transition-none"
+        className="animated-link-arrow animated-link-arrow--rotate"
         fill="none"
-        viewBox="0 10"
+        viewBox="0 0 10.5 10.5"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
@@ -227,9 +227,9 @@ const Link005 = ({
     >
       {children}
       <svg
-        className="z-0 ml-[0.6em] mt-[0em] size-[0.55em] -translate-x-1 rotate-45 opacity-0 transition-all duration-300 [motion-reduce:transition-none] group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+        className="animated-link-arrow animated-link-arrow--slide"
         fill="none"
-        viewBox="0 10"
+        viewBox="0 0 10.5 10.5"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >

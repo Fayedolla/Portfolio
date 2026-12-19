@@ -15,7 +15,7 @@ import "swiper/css/effect-cards";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import { cn } from "@/lib/utils";
+import { cn } from "../../../lib/utils.js";
 
 type FlashcardData = {
   file: string;
