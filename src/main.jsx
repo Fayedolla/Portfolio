@@ -19,7 +19,7 @@ function Header() {
     <>
       <header className="site-header">
         <A className="brand" href="./" aria-label="Ahmed Fayed home">
-          <span className="brand-mark">AF</span>
+          <img className="brand-mark" src="/assets/ahmed-fayed-mark.png" alt="" aria-hidden="true" width="701" height="441" />
           <span>Ahmed Fayed</span>
         </A>
         <nav aria-label="Primary navigation">
