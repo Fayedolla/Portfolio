@@ -175,3 +175,178 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 :root[data-theme="dark"] .portfolio-home .skiper19-copy h1 span {
   color: inherit;
 }
+
+/* 3D cursor-tracking hero portrait (stationary frame, moving 3D cutout) */
+.hero-portrait-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.hero-portrait-card {
+  position: relative;
+  width: min(100%, 26.5rem);
+  aspect-ratio: 1 / 1;
+}
+
+.hero-portrait-backplate {
+  position: absolute;
+  inset: 0.65rem -0.65rem -0.65rem 0.65rem;
+  border-radius: 1.25rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: 0 2rem 4.5rem rgba(21, 24, 23, 0.14);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .hero-portrait-backplate {
+  box-shadow: 0 2.25rem 5rem rgba(0, 0, 0, 0.55);
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--line));
+  background-color: #f6f3ec;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(246, 243, 236, 0.95) 68%, rgba(232, 226, 215, 0.9) 100%),
+    linear-gradient(rgba(52, 64, 58, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 64, 58, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  box-shadow:
+    0 1.4rem 3.5rem rgba(21, 24, 23, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+:root[data-theme="dark"] .hero-portrait-frame {
+  background-color: #202624;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(199, 243, 107, 0.12) 0%, rgba(29, 34, 32, 0.92) 64%, rgba(18, 22, 20, 0.98) 100%),
+    linear-gradient(rgba(199, 243, 107, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 243, 107, 0.07) 1px, transparent 1px);
+  box-shadow:
+    0 1.75rem 4rem rgba(0, 0, 0, 0.48),
+    0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.hero-portrait-sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(21, 24, 23, 0.65);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-theme="dark"] .hero-portrait-sparkles {
+  color: color-mix(in srgb, var(--accent) 72%, #ffffff);
+}
+
+.hero-portrait-subject-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  perspective: 950px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: 50% 52%;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, filter;
+}
+
+.hero-portrait-corner {
+  position: absolute;
+  z-index: 3;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+  pointer-events: none;
+}
+
+.hero-portrait-corner-tl {
+  top: 0.75rem;
+  left: 0.75rem;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.hero-portrait-corner-tr {
+  top: 0.75rem;
+  right: 0.75rem;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.hero-portrait-corner-bl {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.hero-portrait-corner-br {
+  bottom: 0.75rem;
+  right: 0.75rem;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.hero-portrait-caption {
+  position: absolute;
+  z-index: 4;
+  left: 1rem;
+  bottom: -0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+  font: 700 0.68rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 0.75rem 1.75rem rgba(21, 24, 23, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .hero-portrait-caption {
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 699px) {
+  .hero-portrait-stage {
+    padding: 0.25rem 0 0.75rem;
+  }
+
+  .hero-portrait-card {
+    width: min(100%, 21rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-img {
+    transform: none !important;
+    filter: none !important;
+  }
+}

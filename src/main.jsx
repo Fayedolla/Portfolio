@@ -7,6 +7,7 @@ import DemoSvgFollowScroll from './components/ui/skiper-ui/skiper19';
 import { TextBoxReveal } from './components/ui/skiper-ui/skiper70';
 import { Skiper48 } from './components/ui/skiper-ui/skiper48';
 import { Reveal, RevealItem, RevealStagger } from './components/ui/scroll-reveal';
+import { HeroPortrait3D } from './components/ui/hero-portrait-3d';
 const Skiper19 = DemoSvgFollowScroll;
 import { ThemeProvider } from 'next-themes';
 import '../css/styles.css';
@@ -105,7 +106,7 @@ function Home() {
             <p className="location"><span className="status-dot" />Cairo, Egypt · Open to meaningful problems</p>
           </Reveal>
           <Reveal delay={0.12} y={28}>
-            <Diagram />
+            <HeroPortrait3D />
           </Reveal>
         </section>
 
