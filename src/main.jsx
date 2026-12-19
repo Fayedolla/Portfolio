@@ -2,7 +2,6 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import { Link001, Link002 } from './components/ui/skiper-ui/skiper40';
-import { ThemeToggleButton } from './components/ui/skiper-ui/skiper26';
 import DemoSvgFollowScroll from './components/ui/skiper-ui/skiper19';
 import { TextBoxReveal } from './components/ui/skiper-ui/skiper70';
 import { Skiper48 } from './components/ui/skiper-ui/skiper48';
@@ -27,7 +26,6 @@ function Header() {
           <Link001 href="#work">Work</Link001>
           <Link001 href="#approach">Approach</Link001>
           <Link001 href="#contact">Contact</Link001>
-          <ThemeToggleButton className="theme-toggle skiper-theme-toggle" variant="circle" start="top-right" blur />
         </nav>
       </header>
       <Skiper19 />
@@ -322,7 +320,7 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(
-  <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
+  <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} forcedTheme="light">
     <SkiperGooeyFilterProvider />
     <MotionConfig reducedMotion="user">
       <App />
