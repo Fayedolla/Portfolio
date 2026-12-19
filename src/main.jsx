@@ -115,7 +115,7 @@ function Home() {
               </div>
               <a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">View SnapTalk on GitHub ↗</a>
             </div>
-            <ArchitectureDiagram compact />
+            <ArchitectureDiagram />
           </Reveal>
           <Reveal delay={0.05}>
             <Skiper48 />

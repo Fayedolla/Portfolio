@@ -19,10 +19,7 @@ function ArchitectureImagePanel({ imagePath, alt, projectName, compact = false }
         <span className="architecture-corner architecture-corner-bl" aria-hidden="true" />
       </a>
       <figcaption className="architecture-caption">
-        <span className="architecture-caption-copy">
-          <span className="architecture-panel-label"><span className="architecture-panel-dot" aria-hidden="true" />{projectName} · System Architecture</span>
-          <span className="architecture-panel-meta">Transparent background · 3× resolution</span>
-        </span>
+        <span className="architecture-panel-label"><span className="architecture-panel-dot" aria-hidden="true" />{projectName} · System Architecture</span>
         <a className="architecture-panel-action" href={imagePath} target="_blank" rel="noreferrer">Open full-size ↗</a>
       </figcaption>
     </figure>
