@@ -273,19 +273,46 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.2) 55%, transparent 75%);
 }
 
-.hero-portrait-img {
+.hero-portrait-rig {
   position: relative;
   z-index: 2;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 52%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.hero-portrait-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-portrait-wave-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-portrait-wave-hand {
+  z-index: 2;
+  transform-origin: 13.5% 69%;
+  will-change: transform;
+}
+
+.hero-portrait-wave-body {
+  z-index: 3;
+}
+
+.hero-portrait-img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transform-origin: 50% 52%;
   backface-visibility: hidden;
   user-select: none;
   pointer-events: none;
-  will-change: transform;
 }
 
 .hero-portrait-corner {
@@ -351,13 +378,69 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
   box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
 }
 
+/* Scroll-triggered speech bubble & waving ink hand */
+.hero-portrait-bubble {
+  position: absolute;
+  z-index: 6;
+  top: -1.15rem;
+  right: -0.65rem;
+  max-width: 15.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  border: 2px solid #151817;
+  background: #fffdf9;
+  color: #151817;
+  font: 700 0.85rem/1.25 var(--body);
+  letter-spacing: -0.01em;
+  box-shadow: 4px 4px 0 #151817;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero-portrait-bubble--bye {
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 85%, #151817);
+}
+
+:root[data-theme="dark"] .hero-portrait-bubble {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 55%, #000000);
+}
+
+.hero-portrait-bubble-tail {
+  position: absolute;
+  left: 1.25rem;
+  bottom: -0.52rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: inherit;
+  border-right: 2px solid #151817;
+  border-bottom: 2px solid #151817;
+  transform: rotate(45deg);
+}
+
+.hero-portrait-bubble--bye .hero-portrait-bubble-tail,
+:root[data-theme="dark"] .hero-portrait-bubble-tail {
+  border-right-color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 @media (max-width: 699px) {
   .hero-portrait-stage {
-    padding: 0.25rem 0 0.75rem;
+    padding: 1.25rem 0 0.75rem;
   }
 
   .hero-portrait-card {
     width: min(100%, 21rem);
+  }
+
+  .hero-portrait-bubble {
+    top: -1.3rem;
+    right: 0.25rem;
+    font-size: 0.78rem;
+    padding: 0.55rem 0.85rem;
   }
 }
 

@@ -1,27 +1,37 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
 
 type HeroPortrait3DProps = {
-  src?: string;
+  restSrc?: string;
+  waveBodySrc?: string;
+  waveHandSrc?: string;
   alt?: string;
   caption?: string;
 };
 
+type GesturePhase = 'idle' | 'hello' | 'bye';
+
 const SPRING_CONFIG = { stiffness: 150, damping: 18, mass: 0.55 };
 
 export function HeroPortrait3D({
-  src = './assets/ahmed-portrait-cutout.png',
+  restSrc = './assets/ahmed-portrait-cutout.png',
+  waveBodySrc = './assets/ahmed-wave-body.png',
+  waveHandSrc = './assets/ahmed-wave-hand.png',
   alt = 'Illustrated portrait of Ahmed Mohamed Fayed',
   caption = 'Ahmed Fayed · Backend & AI',
 }: HeroPortrait3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [phase, setPhase] = useState<GesturePhase>('idle');
 
   // Normalized cursor offset relative to portrait center: [-1, 1]
   const rawX = useMotionValue(0);
@@ -39,6 +49,24 @@ export function HeroPortrait3D({
   // Separate ambient shadow behind the cutout (avoids Chromium filter blur on 3D-transformed img)
   const shadowX = useTransform(smoothX, [-1, 1], [18, -18]);
   const shadowY = useTransform(smoothY, [-1, 1], [12, -8]);
+
+  // Scroll-driven greeting ("Hi, I'm Ahmed Fayed") when entering and farewell ("Bye bye!") when leaving
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    if (progress < 0.14) {
+      setPhase((prev) => (prev === 'idle' ? prev : 'idle'));
+    } else if (progress < 0.62) {
+      setPhase((prev) => (prev === 'hello' ? prev : 'hello'));
+    } else if (progress <= 0.98) {
+      setPhase((prev) => (prev === 'bye' ? prev : 'bye'));
+    } else {
+      setPhase((prev) => (prev === 'idle' ? prev : 'idle'));
+    }
+  });
 
   useEffect(() => {
     if (prefersReducedMotion || typeof window === 'undefined') return;
@@ -78,11 +106,38 @@ export function HeroPortrait3D({
     };
   }, [prefersReducedMotion, rawX, rawY]);
 
+  const isWaving = !prefersReducedMotion && (phase === 'hello' || phase === 'bye');
+  const bubbleText =
+    phase === 'hello'
+      ? "Hi, I'm Ahmed Fayed"
+      : phase === 'bye'
+        ? 'Bye bye!'
+        : '';
+
   return (
     <div ref={containerRef} className="hero-portrait-stage">
       {/* Stationary outer card & background frame */}
       <div className="hero-portrait-card">
         <div className="hero-portrait-backplate" aria-hidden="true" />
+
+        {/* Speech bubble next to Ahmed */}
+        <AnimatePresence mode="wait">
+          {phase !== 'idle' && (
+            <motion.div
+              key={phase}
+              className={`hero-portrait-bubble hero-portrait-bubble--${phase}`}
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, scale: 0.78, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.82, y: -6 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+            >
+              <span className="hero-portrait-bubble-text">{bubbleText}</span>
+              <span className="hero-portrait-bubble-tail" aria-hidden="true" />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="hero-portrait-frame">
           {/* Stationary background sparkles matching the illustration style */}
@@ -100,13 +155,6 @@ export function HeroPortrait3D({
               strokeLinejoin="round"
             />
             <circle cx="80" cy="116" r="1.8" fill="currentColor" />
-            <path
-              d="M94 198 C94 205 90 209 83 209 C90 209 94 213 94 220 C94 213 98 209 105 209 C98 209 94 205 94 198 Z"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            <circle cx="86" cy="186" r="1.4" fill="currentColor" />
             <path
               d="M306 132 V146 M299 139 H313"
               stroke="currentColor"
@@ -130,13 +178,9 @@ export function HeroPortrait3D({
                 style={{ x: shadowX, y: shadowY }}
               />
             )}
-            <motion.img
-              src={src}
-              alt={alt}
-              className="hero-portrait-img"
-              draggable={false}
-              loading="eager"
-              decoding="async"
+
+            <motion.div
+              className="hero-portrait-rig"
               style={
                 prefersReducedMotion
                   ? undefined
@@ -148,7 +192,66 @@ export function HeroPortrait3D({
                       scale: 1.07,
                     }
               }
-            />
+            >
+              {/* Resting arms-down pose */}
+              <motion.img
+                src={restSrc}
+                alt={alt}
+                className="hero-portrait-img hero-portrait-layer"
+                draggable={false}
+                loading="eager"
+                decoding="async"
+                animate={{ opacity: isWaving ? 0 : 1 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+              />
+
+              {/* Waving pose: real illustrated hand pivoting behind the sleeve cuff */}
+              <motion.div
+                className="hero-portrait-wave-group"
+                aria-hidden={!isWaving}
+                initial={false}
+                animate={{ opacity: isWaving ? 1 : 0 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+              >
+                <motion.img
+                  key={phase}
+                  src={waveHandSrc}
+                  alt=""
+                  className="hero-portrait-img hero-portrait-layer hero-portrait-wave-hand"
+                  draggable={false}
+                  loading="eager"
+                  decoding="async"
+                  animate={
+                    phase === 'hello'
+                      ? { rotate: [0, -14, 15, -12, 13, -7, 0] }
+                      : phase === 'bye'
+                        ? { rotate: [0, -16, 17, -15, 16, -11, 13, 0] }
+                        : { rotate: 0 }
+                  }
+                  transition={
+                    phase === 'bye'
+                      ? {
+                          duration: 1.45,
+                          repeat: Infinity,
+                          repeatDelay: 0.2,
+                          ease: 'easeInOut',
+                        }
+                      : {
+                          duration: 1.35,
+                          ease: 'easeInOut',
+                        }
+                  }
+                />
+                <img
+                  src={waveBodySrc}
+                  alt=""
+                  className="hero-portrait-img hero-portrait-layer hero-portrait-wave-body"
+                  draggable={false}
+                  loading="eager"
+                  decoding="async"
+                />
+              </motion.div>
+            </motion.div>
           </div>
 
           {/* Stationary blueprint corner ticks */}
