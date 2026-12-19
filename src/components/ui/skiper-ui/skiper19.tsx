@@ -410,11 +410,13 @@ export default function DemoSvgFollowScroll() {
     const footerBottom = footer ? footer.getBoundingClientRect().bottom + window.scrollY : 0;
     const pageHeight = Math.max(rootHeight, footerBottom, document.body.offsetHeight);
     const header = document.querySelector(".site-header");
+    // The sticky header starts at the top of the page; use its height, not its scroll-shifted position.
+    const headerBottom = header ? header.offsetHeight : 0;
     const next: Metrics = {
       width: layer.clientWidth || document.documentElement.clientWidth,
       pageHeight,
       viewportHeight: window.innerHeight,
-      headerBottom: header ? header.getBoundingClientRect().bottom + window.scrollY : 0,
+      headerBottom,
       introBottom: intro ? intro.getBoundingClientRect().bottom + window.scrollY : window.innerHeight,
     };
     setMetrics((prev) =>
