@@ -36,7 +36,11 @@ function Header() {
 }
 
 const projects = [
-  { name: 'Banking API with AI/ML Transaction Fraud Detection', year: '2026', description: 'A secure FastAPI and SQLModel banking backend with AI-assisted fraud analysis.', metric: '14 documented API endpoints', tags: 'FastAPI · PostgreSQL · Gemini/OpenAI · Celery · Redis', href: 'https://github.com/Fayedolla/FASTAPI-Banking-API-with-AI-ML-Transaction-Fraud-Detection', architecture: true },
+  { name: 'NextGen Banking API', year: '2026', description: 'A FastAPI and SQLModel banking backend covering account operations and ML-assisted transaction review.', metric: 'Gradient Boosting · MLflow-managed models', tags: ['FastAPI', 'SQLModel', 'PostgreSQL', 'RabbitMQ', 'Redis', 'Celery', 'MLflow', 'Traefik'], href: 'https://github.com/API-Imperfect/nextgenbank-fastapi', architecture: true, details: [
+    { title: 'Identity & accounts', text: 'OTP-based login and role-based access support customer and staff workflows. The API manages profiles, KYC details, next-of-kin records, and account activation.' },
+    { title: 'Payments & cards', text: 'Supports deposits, OTP-confirmed transfers, withdrawals, transaction history, statement PDFs, currency conversion, and virtual-card creation, activation, blocking, top-ups, and deletion.' },
+    { title: 'Fraud & model lifecycle', text: 'Transfers and withdrawals use deployed Gradient Boosting inference when available. Scores at or above 0.7 are flagged for account-executive review; otherwise, an amount/time fallback is used. MLflow tracks training and metrics, while Celery schedules training, evaluation, and candidate deployment.' },
+  ] },
   { name: 'Social Media Backend API', year: '2025', description: 'A REST API for users, posts, and votes with authentication and cloud deployment.', metric: '9 endpoints · 3 core tables', tags: 'FastAPI · SQLAlchemy · PostgreSQL · Azure · GitHub Actions', href: 'https://github.com/Fayedolla/Social-Meida-Backend' },
   { name: 'Power Consumption Prediction and Analytics', year: '2025', description: 'A neural-network forecasting workflow paired with an interactive analytics dashboard.', metric: '3.4% MAPE · 0.996 R² · 410,000 rows', tags: 'Keras · Streamlit · Plotly · MLflow', href: 'https://github.com/Fayedolla/Power-Consumption-' },
   { name: 'Toxic Comment Classification', year: '2025', description: 'A multi-label LSTM classifier served through a FastAPI backend and React demo.', metric: '6 toxicity categories', tags: 'LSTM · FastAPI · React · NLP', href: 'https://github.com/Fayedolla/Toxic-Comment-Classificatoins' },
@@ -54,9 +58,25 @@ function EvidenceProjects() {
           <div>
             <p>{project.description}</p>
             <p className="evidence-metric">{project.metric}</p>
-            <p className="evidence-tags">{project.tags}</p>
+            {Array.isArray(project.tags) ? (
+              <div className="tags evidence-project-tags">
+                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+            ) : (
+              <p className="evidence-tags">{project.tags}</p>
+            )}
             <a className="text-link" href={project.href} target="_blank" rel="noreferrer">View repository ↗</a>
           </div>
+          {project.details?.length > 0 && (
+            <div className="evidence-project-detail-grid">
+              {project.details.map((detail) => (
+                <div className="evidence-project-detail" key={detail.title}>
+                  <p className="label">{detail.title}</p>
+                  <p className="evidence-project-detail-body">{detail.text}</p>
+                </div>
+              ))}
+            </div>
+          )}
           {project.architecture && <BankingArchitectureDiagram />}
         </Reveal>
       ))}
