@@ -30,7 +30,7 @@ export function ArchitectureDiagram({ compact = false }) {
   return (
     <ArchitectureImagePanel
       imagePath="/assets/snaptalk-architecture.webp"
-      alt="SnapTalk system architecture: Flutter, desktop, web, and device clients connect through Traefik to the application layer. FastAPI services connect with AI models and language tools, Celery workers, PostgreSQL, Mailpit, Mailgun, Cloudinary, Redis, and RabbitMQ."
+      alt="SnapTalk system architecture: clients reach FastAPI through Traefik. The application connects to Qwen3-VL-2B, Grounding DINO, SAM 2, translation and speech tools, Celery workers, PostgreSQL, Cloudinary, Redis, and RabbitMQ."
       projectName="SnapTalk"
       compact={compact}
     />

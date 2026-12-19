@@ -36,7 +36,7 @@ function Header() {
 }
 
 const projects = [
-  { name: 'NextGen Banking API', year: '2026', description: 'A FastAPI and SQLModel banking backend covering account operations and ML-assisted transaction review.', metric: 'Gradient Boosting · MLflow-managed models', tags: ['FastAPI', 'SQLModel', 'PostgreSQL', 'RabbitMQ', 'Redis', 'Celery', 'MLflow', 'Traefik'], href: 'https://github.com/API-Imperfect/nextgenbank-fastapi', architecture: true, details: [
+  { name: 'NextGen Banking API', year: '2026', description: 'A FastAPI and SQLModel banking backend covering account operations and ML-assisted transaction review.', metric: 'Gradient Boosting · MLflow-managed models', tags: ['FastAPI', 'SQLModel', 'PostgreSQL', 'RabbitMQ', 'Redis', 'Celery', 'MLflow', 'Traefik'], href: 'https://github.com/Fayedolla/FASTAPI-Banking-API-with-AI-ML-Transaction-Fraud-Detection', architecture: true, details: [
     { title: 'Identity & accounts', text: 'OTP-based login and role-based access support customer and staff workflows. The API manages profiles, KYC details, next-of-kin records, and account activation.' },
     { title: 'Payments & cards', text: 'Supports deposits, OTP-confirmed transfers, withdrawals, transaction history, statement PDFs, currency conversion, and virtual-card creation, activation, blocking, top-ups, and deletion.' },
     { title: 'Fraud & model lifecycle', text: 'Transfers and withdrawals use deployed Gradient Boosting inference when available. Scores at or above 0.7 are flagged for account-executive review; otherwise, an amount/time fallback is used. MLflow tracks training and metrics, while Celery schedules training, evaluation, and candidate deployment.' },
@@ -125,15 +125,34 @@ function Home() {
               <p className="label">01 / GRADUATION PROJECT · 2026</p>
               <h3>SnapTalk</h3>
               <p className="role">Technical Co-Lead · Joint architecture ownership</p>
-              <p>An AI-powered language learning platform with image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows.</p>
-              <p>I built the FastAPI backend and developed the computer vision pipeline using Qwen2-VL, Grounding DINO, and SAM 2. Asynchronous AI and pronunciation jobs run through Celery, Redis, and PostgreSQL.</p>
+              <p>SnapTalk turns a photo into a language-learning card: identify an object, isolate it as a sticker, add a translation and speech, then save it for personalized review.</p>
+              <p>I built the FastAPI backend and asynchronous image workflow. Celery workers use Qwen3-VL-2B, Grounding DINO, and SAM 2; RabbitMQ carries tasks, Redis backs task results and caching, PostgreSQL stores learning data, and Cloudinary hosts images and audio.</p>
               <div className="tags">
                 <span>FastAPI</span>
-                <span>Computer vision</span>
+                <span>Qwen3-VL-2B</span>
+                <span>Grounding DINO</span>
+                <span>SAM 2</span>
                 <span>Celery</span>
+                <span>RabbitMQ</span>
+                <span>Redis</span>
                 <span>PostgreSQL</span>
+                <span>Cloudinary</span>
               </div>
-              <a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">View SnapTalk on GitHub ↗</a>
+              <p className="text-link">Private repository</p>
+            </div>
+            <div className="evidence-project-detail-grid">
+              <div className="evidence-project-detail">
+                <p className="label">IMAGE TO FLASHCARD</p>
+                <p className="evidence-project-detail-body">A worker resizes the photo, names the main object with Qwen3-VL-2B, finds its box with Grounding DINO, and creates a transparent cutout with SAM 2.</p>
+              </div>
+              <div className="evidence-project-detail">
+                <p className="label">TRANSLATION & SPEECH</p>
+                <p className="evidence-project-detail-body">Translation checks configured providers in sequence, with Azure, DeepL, Google, and MyMemory in the fallback chain. Edge-TTS is primary, Piper is the local fallback, and generated assets are stored on Cloudinary.</p>
+              </div>
+              <div className="evidence-project-detail">
+                <p className="label">REVIEW & PRONUNCIATION</p>
+                <p className="evidence-project-detail-body">Per-user cards are scheduled from estimated recall and an updated half-life, targeting 85% recall. The code includes optional Whisper transcript and phoneme-based pronunciation scoring; local pronunciation inference is disabled by default.</p>
+              </div>
             </div>
             <ArchitectureDiagram />
           </Reveal>
@@ -257,7 +276,7 @@ function CaseStudy() {
           <div className="case-grid">
             <div><p className="label">THE PRODUCT</p><h2>Language learning through the camera.</h2></div>
             <div>
-              <p>SnapTalk combines image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows in one learning platform.</p>
+              <p>SnapTalk turns a photo into a personalized vocabulary card. The API identifies and cuts out an object, resolves a translation, attaches pronunciation audio, and saves the card for later review. Users choose native and learning languages and review cards in spaced sessions; the backend also includes feature-flagged Whisper-based pronunciation scoring.</p>
               <p className="todo-note">TODO: Add verified user and product outcome metrics.</p>
             </div>
           </div>
@@ -266,7 +285,7 @@ function CaseStudy() {
         <Reveal as="section" className="case-section container">
           <div className="case-grid">
             <div><p className="label">MY ROLE</p><h2>Own the connective tissue.</h2></div>
-            <div><p>As Technical Co-Lead, I share architecture ownership with the seven-person SnapTalk team. I built the FastAPI backend and developed the computer vision and asynchronous AI workflows.</p></div>
+            <div><p>As Technical Co-Lead, I share architecture ownership with the seven-person SnapTalk team. I built the FastAPI backend and developed the computer-vision and asynchronous processing workflows that connect image capture to saved learning cards.</p></div>
           </div>
         </Reveal>
         <Reveal as="section" id="architecture" className="case-section container architecture-section">
@@ -278,14 +297,16 @@ function CaseStudy() {
           <div className="case-grid">
             <div><p className="label">TECHNICAL DECISIONS</p><h2>Make AI work reliable enough to use.</h2></div>
             <div>
-              <p>Computer vision uses Qwen2-VL, Grounding DINO, and SAM 2. Celery, Redis, and PostgreSQL support asynchronous AI and pronunciation jobs.</p>
+              <p>Image inference runs in Celery workers: Qwen3-VL-2B proposes the object label, Grounding DINO selects its bounding box, and SAM 2 creates the transparent sticker. RabbitMQ brokers jobs; Redis backs Celery results and caching; PostgreSQL stores accounts, cards, and review activity.</p>
+              <p>Translations use a configured fallback chain across Azure, DeepL, Google, and MyMemory, with candidate checks and caching. Edge-TTS is tried first, Piper is the local fallback, and Cloudinary stores sticker and audio assets.</p>
+              <p>Review sessions prioritize due cards using estimated recall and per-card half-life, targeting 85% recall. Whisper transcript-to-phoneme scoring is available behind a local-inference flag, which defaults off in the repository settings.</p>
               <p className="todo-note">TODO: Add verified trade-offs, deployment details, and evaluation results.</p>
             </div>
           </div>
         </Reveal>
         <Reveal as="section" className="case-links container">
           <p className="label">LINKS</p>
-          <a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">SnapTalk on GitHub ↗</a>
+          <p className="text-link">Private repository</p>
         </Reveal>
       </main>
       <footer className="site-footer container">
