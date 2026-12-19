@@ -248,7 +248,6 @@ function Home() {
       </main>
       <footer className="site-footer container">
         <span>© 2026 Ahmed Mohamed Fayed</span>
-        <span>Built as a React static site.</span>
       </footer>
     </div>
   );
