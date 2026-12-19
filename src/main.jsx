@@ -98,7 +98,7 @@ function Home() {
               I’m Ahmed Mohamed Fayed, a Backend Engineer and AI Solutions Developer. I build maintainable backend systems and production-oriented AI pipelines from API design through deployment.
             </TextBoxReveal>
             <div className="actions">
-              <Link002 href="#work" className="button button-primary">View selected work ↗</Link002>
+              <Link002 href="#work" className="button button-primary">View selected work</Link002>
               <A className="button button-secondary" href="assets/Ahmed_Fayed_CV.pdf">Download CV ↓</A>
             </div>
             <p className="location"><span className="status-dot" />Cairo, Egypt · Open to meaningful problems</p>
