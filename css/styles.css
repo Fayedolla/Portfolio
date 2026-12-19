@@ -272,8 +272,26 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 
   .portfolio-home .site-header nav {
     flex: 1 0 100%;
-    justify-content: space-between;
-    gap: .75rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: .25rem;
+    font-size: .65rem;
+  }
+
+  .portfolio-home .site-header nav > a {
+    min-width: 0;
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .portfolio-home .site-header nav .animated-link-arrow {
+    display: none;
+  }
+
+  .portfolio-home .site-header nav .resume-button {
+    padding: .4rem .15rem;
   }
 
   .portfolio-home .portfolio-stack .stack-list > div {
