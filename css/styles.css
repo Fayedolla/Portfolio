@@ -19,3 +19,159 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 .skiper19-scroll-layer{position:absolute;inset:0 auto auto 0;width:100%;z-index:0;pointer-events:none}.skiper19-path-plane{position:absolute;inset:0 auto auto 0;width:100%}
 @media (max-width:767px){body,:root:not([data-theme="dark"]) body{background-attachment:scroll}}
 .Carousal_002{padding-bottom:44px!important}.Carousal_002 .swiper-pagination-bullet{background:var(--muted);opacity:.45}.Carousal_002 .swiper-pagination-bullet-active{background:var(--accent);opacity:1}
+
+/* Homepage-only layout and typography refinement */
+.portfolio-home {
+  --portfolio-display: clamp(3rem, 7.6vw, 6.5rem);
+  --portfolio-section: clamp(2rem, 4.1vw, 3.75rem);
+  --portfolio-label: .75rem;
+  --portfolio-meta: .75rem;
+}
+
+.portfolio-home .brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.portfolio-home .site-header nav {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(.65rem, 1.5vw, 1.1rem);
+  font-size: var(--portfolio-label);
+}
+
+.portfolio-home .skiper19-copy h1,
+.portfolio-home .hero-copy h1 {
+  font-size: var(--portfolio-display);
+  line-height: .95;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+
+.portfolio-home #work > .section-heading h2,
+.portfolio-home #approach > .section-heading h2,
+.portfolio-home .portfolio-stack .section-heading h2,
+.portfolio-home .portfolio-journey .section-heading h2,
+.portfolio-home .contact h2 {
+  font-size: var(--portfolio-section);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.portfolio-home #work > .section-heading,
+.portfolio-home #approach > .section-heading,
+.portfolio-home .portfolio-stack .section-heading,
+.portfolio-home .portfolio-journey .section-heading {
+  margin-bottom: clamp(2rem, 4.5vw, 3rem);
+}
+
+.portfolio-home .hero-copy > .label,
+.portfolio-home #work > .section-heading .label,
+.portfolio-home #approach > .section-heading .label,
+.portfolio-home .portfolio-stack .section-heading .label,
+.portfolio-home .portfolio-journey .section-heading .label,
+.portfolio-home .contact > .label,
+.portfolio-home #approach .principles span {
+  font-size: var(--portfolio-label);
+}
+
+.portfolio-home .hero-copy .location,
+.portfolio-home .contact-links,
+.portfolio-home .site-footer {
+  font-size: var(--portfolio-meta);
+  line-height: 1.5;
+}
+
+.portfolio-home .actions .button {
+  font-size: .8125rem;
+}
+
+.portfolio-home #approach.section,
+.portfolio-home .portfolio-stack.section,
+.portfolio-home .portfolio-journey.section,
+.portfolio-home .contact {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.portfolio-home #approach .principles {
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.portfolio-home #approach .principles h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  text-wrap: balance;
+}
+
+.portfolio-home .portfolio-stack .stack-list h3 {
+  font-size: 1.125rem;
+}
+
+.portfolio-home .portfolio-stack .stack-list p,
+.portfolio-home #approach .principles p,
+.portfolio-home .portfolio-journey .timeline p,
+.portfolio-home .contact > p:not(.label),
+.portfolio-home .evidence-project p {
+  text-wrap: pretty;
+}
+
+.portfolio-home .portfolio-journey .timeline h3 {
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  text-wrap: balance;
+}
+
+.portfolio-home .evidence-project h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.portfolio-home .evidence-project .evidence-metric,
+.portfolio-home .evidence-project .evidence-tags {
+  font-size: var(--portfolio-meta);
+  line-height: 1.45;
+}
+
+@media (min-width: 700px) and (max-width: 899px) {
+  .portfolio-home {
+    --portfolio-display: clamp(3rem, 7vw, 4rem);
+    --portfolio-section: clamp(2rem, 4.5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 699px) {
+  .portfolio-home {
+    --portfolio-display: clamp(2.7rem, 11.5vw, 4.25rem);
+    --portfolio-section: clamp(2rem, 7.5vw, 2.6rem);
+  }
+
+  .portfolio-home .site-header {
+    flex-wrap: wrap;
+    row-gap: .75rem;
+  }
+
+  .portfolio-home .site-header nav {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+
+  .portfolio-home .portfolio-stack .stack-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    padding-block: 1rem 1.2rem;
+  }
+
+  .portfolio-home .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+}
+/* Keep the homepage's animated intro readable with the existing dark-theme text token. */
+:root[data-theme="dark"] .portfolio-home .skiper19-intro {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .portfolio-home .skiper19-copy h1 span {
+  color: inherit;
+}

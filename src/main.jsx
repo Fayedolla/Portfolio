@@ -1,27 +1,311 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'framer-motion';
 import { Link001, Link002 } from './components/ui/skiper-ui/skiper40';
 import { ThemeToggleButton } from './components/ui/skiper-ui/skiper26';
 import DemoSvgFollowScroll from './components/ui/skiper-ui/skiper19';
 import { TextBoxReveal } from './components/ui/skiper-ui/skiper70';
 import { Skiper48 } from './components/ui/skiper-ui/skiper48';
+import { Reveal, RevealItem, RevealStagger } from './components/ui/scroll-reveal';
 const Skiper19 = DemoSvgFollowScroll;
 import { ThemeProvider } from 'next-themes';
 import '../css/styles.css';
 
 const A = ({ href, children, className = '' }) => <a className={className} href={href}>{children}</a>;
-function Header() { return <><header className="site-header"><A className="brand" href="./" aria-label="Ahmed Fayed home"><span className="brand-mark">AF</span><span>Ahmed Fayed</span></A><nav aria-label="Primary navigation"><Link001 href="#work">Work</Link001><Link001 href="#approach">Approach</Link001><Link001 href="#contact">Contact</Link001><ThemeToggleButton className="theme-toggle skiper-theme-toggle" variant="circle" start="top-right" blur /></nav></header><Skiper19/></>; }
-function Diagram() { return <div className="hero-diagram"><svg viewBox="0 0 620 320" role="img" aria-label="Architecture diagram showing client, API, AI pipeline, and database" xmlns="http://www.w3.org/2000/svg"><path className="diagram-line" d="M100 160H190M290 160H370M470 160H540M240 92V130M420 190V238"/><rect className="node node-accent" x="20" y="130" width="80" height="60" rx="5"/><text x="60" y="156">CLIENT</text><text x="60" y="175" className="node-sub">SnapTalk</text><rect className="node" x="190" y="130" width="100" height="60" rx="5"/><text x="240" y="156">API</text><text x="240" y="175" className="node-sub">core service</text><rect className="node" x="370" y="130" width="100" height="60" rx="5"/><text x="420" y="156">AI</text><text x="420" y="175" className="node-sub">pipeline</text><rect className="node node-accent" x="540" y="130" width="60" height="60" rx="5"/><text x="570" y="165">DB</text><rect className="node" x="200" y="42" width="80" height="50" rx="5"/><text x="240" y="71">QUEUE</text><rect className="node" x="380" y="238" width="80" height="50" rx="5"/><text x="420" y="267">EVALS</text></svg><span className="diagram-caption">SnapTalk system sketch · backend, AI pipeline, data</span></div>; }
+function Header() {
+  return (
+    <>
+      <header className="site-header">
+        <A className="brand" href="./" aria-label="Ahmed Fayed home">
+          <span className="brand-mark">AF</span>
+          <span>Ahmed Fayed</span>
+        </A>
+        <nav aria-label="Primary navigation">
+          <Link001 href="#work">Work</Link001>
+          <Link001 href="#approach">Approach</Link001>
+          <Link001 href="#contact">Contact</Link001>
+          <ThemeToggleButton className="theme-toggle skiper-theme-toggle" variant="circle" start="top-right" blur />
+        </nav>
+      </header>
+      <Skiper19 />
+    </>
+  );
+}
+
+function Diagram() {
+  return (
+    <div className="hero-diagram">
+      <svg viewBox="0 0 620 320" role="img" aria-label="Architecture diagram showing client, API, AI pipeline, and database" xmlns="http://www.w3.org/2000/svg">
+        <path className="diagram-line" d="M100 160H190M290 160H370M470 160H540M240 92V130M420 190V238" />
+        <rect className="node node-accent" x="20" y="130" width="80" height="60" rx="5" />
+        <text x="60" y="156">CLIENT</text>
+        <text x="60" y="175" className="node-sub">SnapTalk</text>
+        <rect className="node" x="190" y="130" width="100" height="60" rx="5" />
+        <text x="240" y="156">API</text>
+        <text x="240" y="175" className="node-sub">core service</text>
+        <rect className="node" x="370" y="130" width="100" height="60" rx="5" />
+        <text x="420" y="156">AI</text>
+        <text x="420" y="175" className="node-sub">pipeline</text>
+        <rect className="node node-accent" x="540" y="130" width="60" height="60" rx="5" />
+        <text x="570" y="165">DB</text>
+        <rect className="node" x="200" y="42" width="80" height="50" rx="5" />
+        <text x="240" y="71">QUEUE</text>
+        <rect className="node" x="380" y="238" width="80" height="50" rx="5" />
+        <text x="420" y="267">EVALS</text>
+      </svg>
+      <span className="diagram-caption">SnapTalk system sketch · backend, AI pipeline, data</span>
+    </div>
+  );
+}
+
 const projects = [
   { name: 'Banking API with AI/ML Transaction Fraud Detection', year: '2026', description: 'A secure FastAPI and SQLModel banking backend with AI-assisted fraud analysis.', metric: '14 documented API endpoints', tags: 'FastAPI · PostgreSQL · Gemini/OpenAI · Celery · Redis', href: 'https://github.com/Fayedolla/FASTAPI-Banking-API-with-AI-ML-Transaction-Fraud-Detection' },
   { name: 'Social Media Backend API', year: '2025', description: 'A REST API for users, posts, and votes with authentication and cloud deployment.', metric: '9 endpoints · 3 core tables', tags: 'FastAPI · SQLAlchemy · PostgreSQL · Azure · GitHub Actions', href: 'https://github.com/Fayedolla/Social-Meida-Backend' },
   { name: 'Power Consumption Prediction and Analytics', year: '2025', description: 'A neural-network forecasting workflow paired with an interactive analytics dashboard.', metric: '3.4% MAPE · 0.996 R² · 410,000 rows', tags: 'Keras · Streamlit · Plotly · MLflow', href: 'https://github.com/Fayedolla/Power-Consumption-' },
   { name: 'Toxic Comment Classification', year: '2025', description: 'A multi-label LSTM classifier served through a FastAPI backend and React demo.', metric: '6 toxicity categories', tags: 'LSTM · FastAPI · React · NLP', href: 'https://github.com/Fayedolla/Toxic-Comment-Classificatoins' },
 ];
-function EvidenceProjects() { return <div className="evidence-projects">{projects.map((project) => <article className="evidence-project" key={project.name}><div><p className="label">{project.year}</p><h3>{project.name}</h3></div><div><p>{project.description}</p><p className="evidence-metric">{project.metric}</p><p className="evidence-tags">{project.tags}</p><a className="text-link" href={project.href} target="_blank" rel="noreferrer">View repository ↗</a></div></article>)}</div>; }
 
-function Home() { return <><Header/><main id="main"><section className="hero container"><div className="hero-copy"><p className="label">BACKEND ENGINEER / AI SOLUTIONS DEVELOPER</p><h1>Systems that think.<br/><em>Products that ship.</em></h1><TextBoxReveal className="lede" highlight={['Backend', 'AI', 'production-oriented']}>I’m Ahmed Mohamed Fayed, a Backend Engineer and AI Solutions Developer. I build maintainable backend systems and production-oriented AI pipelines from API design through deployment.</TextBoxReveal><div className="actions"><Link002 href="#work" className="button button-primary">View selected work ↗</Link002><A className="button button-secondary" href="assets/Ahmed_Fayed_CV.pdf">Download CV ↓</A></div><p className="location"><span className="status-dot"/>Cairo, Egypt · Open to meaningful problems</p></div><Diagram/></section><section className="proof-strip container"><div><strong>01</strong><span>AI graduate</span><small>Egyptian Russian University</small></div><div><strong>3.38</strong><span>CGPA / 4.00</span><small>Very Good with Honors</small></div><div><strong>2026</strong><span>graduation</span><small>Project: Excellent</small></div><div><strong>07</strong><span>people on SnapTalk</span><small>Technical co-lead</small></div></section><section id="work" className="section container"><div className="section-heading"><p className="label">SELECTED WORK</p><h2>The work is the proof.</h2><p>SnapTalk is the featured system. Four additional projects show how I work across backend engineering, AI, and analytics.</p></div><article className="project-feature"><div className="project-copy"><p className="label">01 / GRADUATION PROJECT · 2026</p><h3>SnapTalk</h3><p className="role">Technical Co-Lead · Joint architecture ownership</p><p>An AI-powered language learning platform with image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows.</p><p>I built the FastAPI backend and developed the computer vision pipeline using Qwen3-VL, Grounding DINO, and SAM2. Asynchronous AI and pronunciation jobs run through Celery, Redis, and PostgreSQL.</p><div className="tags"><span>FastAPI</span><span>Computer vision</span><span>Celery</span><span>PostgreSQL</span></div><a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">View SnapTalk on GitHub ↗</a></div><Diagram/></article><Skiper48/><EvidenceProjects/></section><section id="approach" className="section section-lined container"><div className="section-heading"><p className="label">HOW I WORK</p><h2>Make the hard parts dependable.</h2></div><div className="principles"><div><span>01</span><h3>Start with the boundary.</h3><p>Clear interfaces make backend systems easier to change and AI behavior easier to evaluate.</p></div><div><span>02</span><h3>Ship the boring layer.</h3><p>Reliable infrastructure, observability, and failure handling are part of the product.</p></div><div><span>03</span><h3>Keep models accountable.</h3><p>AI pipelines need data contracts, evaluation loops, and a clear answer when the model is wrong.</p></div></div></section><section className="section container"><div className="section-heading"><p className="label">STACK</p><h2>Tools follow the job.</h2></div><div className="stack-list"><div><h3>Backend</h3><p>Python · SQL · FastAPI · SQLModel · SQLAlchemy · Pydantic · Alembic · REST APIs · JWT · OAuth2 · Celery</p></div><div><h3>AI / ML</h3><p>Gemini API · OpenAI API · LangChain · LlamaIndex · PydanticAI · RAG · computer vision · OCR · Pandas · NumPy · scikit-learn · TensorFlow/Keras</p></div><div><h3>Data</h3><p>PostgreSQL · Redis · Qdrant · FAISS · schema design · migrations · query optimization</p></div><div><h3>DevOps</h3><p>Docker · Docker Compose · Traefik · RabbitMQ · Git · Linux · GitHub Actions · Azure · Google Cloud</p></div><div><h3>Analytics</h3><p>Streamlit · Plotly · Matplotlib · Seaborn · MLflow · reporting endpoints</p></div></div></section><section className="section section-lined container"><div className="section-heading"><p className="label">JOURNEY</p><h2>Learning is part of the system.</h2></div><div className="timeline"><div><span className="timeline-mark"/><p className="label">EDUCATION · JUNE 2026</p><h3>Bachelor of Artificial Intelligence</h3><p>Egyptian Russian University · Cairo, Egypt</p><p>CGPA 3.38/4.00 · Very Good with Honors · Graduation Project: Excellent</p></div><div><span className="timeline-mark"/><p className="label">LANGUAGES</p><h3>Arabic · English</h3><p>Arabic: Native · English: Professional proficiency</p></div></div></section><section id="contact" className="contact container"><p className="label">CONTACT</p><h2>Have a system to make real?</h2><p>Send the problem, the constraints, and what “shipped” means to you.</p><div className="contact-links"><a href="mailto:fayeda660@gmail.com">fayeda660@gmail.com ↗</a><a href="https://www.linkedin.com/in/ahmed-fayed-04a5112b7" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Fayedolla" target="_blank" rel="noreferrer">GitHub ↗</a></div></section></main><footer className="site-footer container"><span>© 2026 Ahmed Mohamed Fayed</span><span>Built as a React static site.</span></footer></>; }
+function EvidenceProjects() {
+  return (
+    <div className="evidence-projects">
+      {projects.map((project, index) => (
+        <Reveal as="article" className="evidence-project" key={project.name} delay={index * 0.04}>
+          <div>
+            <p className="label">{project.year}</p>
+            <h3>{project.name}</h3>
+          </div>
+          <div>
+            <p>{project.description}</p>
+            <p className="evidence-metric">{project.metric}</p>
+            <p className="evidence-tags">{project.tags}</p>
+            <a className="text-link" href={project.href} target="_blank" rel="noreferrer">View repository ↗</a>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
 
-function CaseStudy() { return <><Header/><main id="main"><section className="case-hero container"><A className="back-link" href="../">← Back to selected work</A><p className="label">CASE STUDY / 01</p><h1>SnapTalk</h1><p className="case-intro">An AI-powered language learning platform built from a graduation project into a real product.</p><div className="case-meta"><div><span className="label">ROLE</span><strong>Technical Co-Lead</strong></div><div><span className="label">TEAM</span><strong>7 people</strong></div><div><span className="label">OWNERSHIP</span><strong>Joint architecture</strong></div></div></section><section className="case-section container"><div className="case-grid"><div><p className="label">THE PRODUCT</p><h2>Language learning through the camera.</h2></div><div><p>SnapTalk combines image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows in one learning platform.</p><p className="todo-note">TODO: Add verified user and product outcome metrics.</p></div></div><Skiper48/></section><section className="case-section container"><div className="case-grid"><div><p className="label">MY ROLE</p><h2>Own the connective tissue.</h2></div><div><p>As Technical Co-Lead, I share architecture ownership with the seven-person SnapTalk team. I built the FastAPI backend and developed the computer vision and asynchronous AI workflows.</p></div></div></section><section className="case-section container architecture-section"><p className="label">ARCHITECTURE</p><h2>Backend services coordinate the AI work.</h2><Diagram/></section><section className="case-section container"><div className="case-grid"><div><p className="label">TECHNICAL DECISIONS</p><h2>Make AI work reliable enough to use.</h2></div><div><p>Computer vision uses Qwen3-VL, Grounding DINO, and SAM2. Celery, Redis, and PostgreSQL support asynchronous AI and pronunciation jobs.</p><p className="todo-note">TODO: Add verified trade-offs, deployment details, and evaluation results.</p></div></div></section><section className="case-links container"><p className="label">LINKS</p><a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">SnapTalk on GitHub ↗</a></section></main><footer className="site-footer container"><span>© 2026 Ahmed Mohamed Fayed</span><A href="../">Back home ↑</A></footer></>; }
-function App() { return location.pathname.startsWith('/work/') ? <CaseStudy/> : <Home/>; }
-createRoot(document.getElementById('root')).render(<ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}><App/></ThemeProvider>);
+function Home() {
+  return (
+    <div className="portfolio-home">
+      <Header />
+      <main id="main">
+        <section className="hero container">
+          <Reveal className="hero-copy" y={20}>
+            <p className="label">BACKEND ENGINEER / AI SOLUTIONS DEVELOPER</p>
+            <h1>Systems that think.<br /><em>Products that ship.</em></h1>
+            <TextBoxReveal className="lede" highlight={['Backend', 'AI', 'production-oriented']}>
+              I’m Ahmed Mohamed Fayed, a Backend Engineer and AI Solutions Developer. I build maintainable backend systems and production-oriented AI pipelines from API design through deployment.
+            </TextBoxReveal>
+            <div className="actions">
+              <Link002 href="#work" className="button button-primary">View selected work ↗</Link002>
+              <A className="button button-secondary" href="assets/Ahmed_Fayed_CV.pdf">Download CV ↓</A>
+            </div>
+            <p className="location"><span className="status-dot" />Cairo, Egypt · Open to meaningful problems</p>
+          </Reveal>
+          <Reveal delay={0.12} y={28}>
+            <Diagram />
+          </Reveal>
+        </section>
+
+        <RevealStagger as="section" className="proof-strip container">
+          <RevealItem><strong>01</strong><span>AI graduate</span><small>Egyptian Russian University</small></RevealItem>
+          <RevealItem><strong>3.38</strong><span>CGPA / 4.00</span><small>Very Good with Honors</small></RevealItem>
+          <RevealItem><strong>2026</strong><span>graduation</span><small>Project: Excellent</small></RevealItem>
+          <RevealItem><strong>07</strong><span>people on SnapTalk</span><small>Technical co-lead</small></RevealItem>
+        </RevealStagger>
+
+        <section id="work" className="section container">
+          <Reveal className="section-heading">
+            <p className="label">SELECTED WORK</p>
+            <h2>The work is the proof.</h2>
+            <p>SnapTalk is the featured system. Four additional projects show how I work across backend engineering, AI, and analytics.</p>
+          </Reveal>
+          <Reveal as="article" className="project-feature">
+            <div className="project-copy">
+              <p className="label">01 / GRADUATION PROJECT · 2026</p>
+              <h3>SnapTalk</h3>
+              <p className="role">Technical Co-Lead · Joint architecture ownership</p>
+              <p>An AI-powered language learning platform with image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows.</p>
+              <p>I built the FastAPI backend and developed the computer vision pipeline using Qwen3-VL, Grounding DINO, and SAM2. Asynchronous AI and pronunciation jobs run through Celery, Redis, and PostgreSQL.</p>
+              <div className="tags">
+                <span>FastAPI</span>
+                <span>Computer vision</span>
+                <span>Celery</span>
+                <span>PostgreSQL</span>
+              </div>
+              <a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">View SnapTalk on GitHub ↗</a>
+            </div>
+            <Diagram />
+          </Reveal>
+          <Reveal delay={0.05}>
+            <Skiper48 />
+          </Reveal>
+          <EvidenceProjects />
+        </section>
+
+        <section id="approach" className="section section-lined container">
+          <Reveal className="section-heading">
+            <p className="label">HOW I WORK</p>
+            <h2>Make the hard parts dependable.</h2>
+          </Reveal>
+          <RevealStagger className="principles">
+            <RevealItem>
+              <span>01</span>
+              <h3>Start with the boundary.</h3>
+              <p>Clear interfaces make backend systems easier to change and AI behavior easier to evaluate.</p>
+            </RevealItem>
+            <RevealItem>
+              <span>02</span>
+              <h3>Ship the boring layer.</h3>
+              <p>Reliable infrastructure, observability, and failure handling are part of the product.</p>
+            </RevealItem>
+            <RevealItem>
+              <span>03</span>
+              <h3>Keep models accountable.</h3>
+              <p>AI pipelines need data contracts, evaluation loops, and a clear answer when the model is wrong.</p>
+            </RevealItem>
+          </RevealStagger>
+        </section>
+
+        <section className="section container portfolio-stack">
+          <Reveal className="section-heading">
+            <p className="label">STACK</p>
+            <h2>Tools follow the job.</h2>
+          </Reveal>
+          <RevealStagger className="stack-list">
+            <RevealItem>
+              <h3>Backend</h3>
+              <p>Python · SQL · FastAPI · SQLModel · SQLAlchemy · Pydantic · Alembic · REST APIs · JWT · OAuth2 · Celery</p>
+            </RevealItem>
+            <RevealItem>
+              <h3>AI / ML</h3>
+              <p>Gemini API · OpenAI API · LangChain · LlamaIndex · PydanticAI · RAG · computer vision · OCR · Pandas · NumPy · scikit-learn · TensorFlow/Keras</p>
+            </RevealItem>
+            <RevealItem>
+              <h3>Data</h3>
+              <p>PostgreSQL · Redis · Qdrant · FAISS · schema design · migrations · query optimization</p>
+            </RevealItem>
+            <RevealItem>
+              <h3>DevOps</h3>
+              <p>Docker · Docker Compose · Traefik · RabbitMQ · Git · Linux · GitHub Actions · Azure · Google Cloud</p>
+            </RevealItem>
+            <RevealItem>
+              <h3>Analytics</h3>
+              <p>Streamlit · Plotly · Matplotlib · Seaborn · MLflow · reporting endpoints</p>
+            </RevealItem>
+          </RevealStagger>
+        </section>
+
+        <section className="section section-lined container portfolio-journey">
+          <Reveal className="section-heading">
+            <p className="label">JOURNEY</p>
+            <h2>Learning is part of the system.</h2>
+          </Reveal>
+          <RevealStagger className="timeline">
+            <RevealItem>
+              <span className="timeline-mark" />
+              <p className="label">EDUCATION · JUNE 2026</p>
+              <h3>Bachelor of Artificial Intelligence</h3>
+              <p>Egyptian Russian University · Cairo, Egypt</p>
+              <p>CGPA 3.38/4.00 · Very Good with Honors · Graduation Project: Excellent</p>
+            </RevealItem>
+            <RevealItem>
+              <span className="timeline-mark" />
+              <p className="label">LANGUAGES</p>
+              <h3>Arabic · English</h3>
+              <p>Arabic: Native · English: Professional proficiency</p>
+            </RevealItem>
+          </RevealStagger>
+        </section>
+
+        <Reveal as="section" id="contact" className="contact container">
+          <p className="label">CONTACT</p>
+          <h2>Have a system to make real?</h2>
+          <p>Send the problem, the constraints, and what “shipped” means to you.</p>
+          <div className="contact-links">
+            <a href="mailto:fayeda660@gmail.com">fayeda660@gmail.com ↗</a>
+            <a href="https://www.linkedin.com/in/ahmed-fayed-04a5112b7" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/Fayedolla" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </Reveal>
+      </main>
+      <footer className="site-footer container">
+        <span>© 2026 Ahmed Mohamed Fayed</span>
+        <span>Built as a React static site.</span>
+      </footer>
+    </div>
+  );
+}
+
+function CaseStudy() {
+  return (
+    <>
+      <Header />
+      <main id="main">
+        <Reveal as="section" className="case-hero container">
+          <A className="back-link" href="../">← Back to selected work</A>
+          <p className="label">CASE STUDY / 01</p>
+          <h1>SnapTalk</h1>
+          <p className="case-intro">An AI-powered language learning platform built from a graduation project into a real product.</p>
+          <div className="case-meta">
+            <div><span className="label">ROLE</span><strong>Technical Co-Lead</strong></div>
+            <div><span className="label">TEAM</span><strong>7 people</strong></div>
+            <div><span className="label">OWNERSHIP</span><strong>Joint architecture</strong></div>
+          </div>
+        </Reveal>
+        <Reveal as="section" className="case-section container">
+          <div className="case-grid">
+            <div><p className="label">THE PRODUCT</p><h2>Language learning through the camera.</h2></div>
+            <div>
+              <p>SnapTalk combines image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows in one learning platform.</p>
+              <p className="todo-note">TODO: Add verified user and product outcome metrics.</p>
+            </div>
+          </div>
+          <Skiper48 />
+        </Reveal>
+        <Reveal as="section" className="case-section container">
+          <div className="case-grid">
+            <div><p className="label">MY ROLE</p><h2>Own the connective tissue.</h2></div>
+            <div><p>As Technical Co-Lead, I share architecture ownership with the seven-person SnapTalk team. I built the FastAPI backend and developed the computer vision and asynchronous AI workflows.</p></div>
+          </div>
+        </Reveal>
+        <Reveal as="section" className="case-section container architecture-section">
+          <p className="label">ARCHITECTURE</p>
+          <h2>Backend services coordinate the AI work.</h2>
+          <Diagram />
+        </Reveal>
+        <Reveal as="section" className="case-section container">
+          <div className="case-grid">
+            <div><p className="label">TECHNICAL DECISIONS</p><h2>Make AI work reliable enough to use.</h2></div>
+            <div>
+              <p>Computer vision uses Qwen3-VL, Grounding DINO, and SAM2. Celery, Redis, and PostgreSQL support asynchronous AI and pronunciation jobs.</p>
+              <p className="todo-note">TODO: Add verified trade-offs, deployment details, and evaluation results.</p>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal as="section" className="case-links container">
+          <p className="label">LINKS</p>
+          <a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">SnapTalk on GitHub ↗</a>
+        </Reveal>
+      </main>
+      <footer className="site-footer container">
+        <span>© 2026 Ahmed Mohamed Fayed</span>
+        <A href="../">Back home ↑</A>
+      </footer>
+    </>
+  );
+}
+
+function App() {
+  return location.pathname.startsWith('/work/') ? <CaseStudy /> : <Home />;
+}
+
+createRoot(document.getElementById('root')).render(
+  <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
+    <MotionConfig reducedMotion="user">
+      <App />
+    </MotionConfig>
+  </ThemeProvider>,
+);
