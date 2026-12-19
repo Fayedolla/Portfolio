@@ -69,7 +69,7 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 .portfolio-home .hero-copy h1 {
   font-size: var(--portfolio-display);
   line-height: .95;
-  letter-spacing: -.06em;
+  letter-spacing: -.02em;
   text-wrap: balance;
 }
 
@@ -80,6 +80,7 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 .portfolio-home .contact h2 {
   font-size: var(--portfolio-section);
   line-height: 1.07;
+  letter-spacing: -.01em;
   text-wrap: balance;
 }
 
@@ -521,4 +522,13 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 
 html {
   scroll-padding-top: 7rem;
+}
+
+/* Keep display letter pairs open at the enlarged type scale. */
+h1,
+h2,
+h3,
+.skiper19-copy h1,
+.stroke-copy h2 {
+  letter-spacing: -.02em;
 }
