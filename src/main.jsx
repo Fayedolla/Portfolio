@@ -9,7 +9,7 @@ import { Skiper48 } from './components/ui/skiper-ui/skiper48';
 import { Reveal, RevealItem, RevealStagger } from './components/ui/scroll-reveal';
 import { HeroAvatar } from './components/ui/hero-avatar';
 import { SkiperGooeyFilterProvider } from './components/ui/skiper-ui/skiper64';
-import { ArchitectureDiagram } from './components/snaptalk-architecture';
+import { ArchitectureDiagram, BankingArchitectureDiagram } from './components/snaptalk-architecture';
 const Skiper19 = DemoSvgFollowScroll;
 import { ThemeProvider } from 'next-themes';
 import '../css/styles.css';
@@ -36,7 +36,7 @@ function Header() {
 }
 
 const projects = [
-  { name: 'Banking API with AI/ML Transaction Fraud Detection', year: '2026', description: 'A secure FastAPI and SQLModel banking backend with AI-assisted fraud analysis.', metric: '14 documented API endpoints', tags: 'FastAPI · PostgreSQL · Gemini/OpenAI · Celery · Redis', href: 'https://github.com/Fayedolla/FASTAPI-Banking-API-with-AI-ML-Transaction-Fraud-Detection' },
+  { name: 'Banking API with AI/ML Transaction Fraud Detection', year: '2026', description: 'A secure FastAPI and SQLModel banking backend with AI-assisted fraud analysis.', metric: '14 documented API endpoints', tags: 'FastAPI · PostgreSQL · Gemini/OpenAI · Celery · Redis', href: 'https://github.com/Fayedolla/FASTAPI-Banking-API-with-AI-ML-Transaction-Fraud-Detection', architecture: true },
   { name: 'Social Media Backend API', year: '2025', description: 'A REST API for users, posts, and votes with authentication and cloud deployment.', metric: '9 endpoints · 3 core tables', tags: 'FastAPI · SQLAlchemy · PostgreSQL · Azure · GitHub Actions', href: 'https://github.com/Fayedolla/Social-Meida-Backend' },
   { name: 'Power Consumption Prediction and Analytics', year: '2025', description: 'A neural-network forecasting workflow paired with an interactive analytics dashboard.', metric: '3.4% MAPE · 0.996 R² · 410,000 rows', tags: 'Keras · Streamlit · Plotly · MLflow', href: 'https://github.com/Fayedolla/Power-Consumption-' },
   { name: 'Toxic Comment Classification', year: '2025', description: 'A multi-label LSTM classifier served through a FastAPI backend and React demo.', metric: '6 toxicity categories', tags: 'LSTM · FastAPI · React · NLP', href: 'https://github.com/Fayedolla/Toxic-Comment-Classificatoins' },
@@ -46,7 +46,7 @@ function EvidenceProjects() {
   return (
     <div className="evidence-projects">
       {projects.map((project, index) => (
-        <Reveal as="article" className="evidence-project" key={project.name} delay={index * 0.04}>
+        <Reveal as="article" className={`evidence-project${project.architecture ? ' evidence-project--architecture' : ''}`} key={project.name} delay={index * 0.04}>
           <div>
             <p className="label">{project.year}</p>
             <h3>{project.name}</h3>
@@ -57,6 +57,7 @@ function EvidenceProjects() {
             <p className="evidence-tags">{project.tags}</p>
             <a className="text-link" href={project.href} target="_blank" rel="noreferrer">View repository ↗</a>
           </div>
+          {project.architecture && <BankingArchitectureDiagram />}
         </Reveal>
       ))}
     </div>
