@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import {
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -37,10 +36,9 @@ export function HeroPortrait3D({
   const subjectX = useTransform(smoothX, [-1, 1], [-16, 16]);
   const subjectY = useTransform(smoothY, [-1, 1], [-10, 10]);
 
-  // Dynamic 3D shadow cast behind the portrait onto the stationary background
-  const shadowX = useTransform(smoothX, [-1, 1], [16, -16]);
-  const shadowY = useTransform(smoothY, [-1, 1], [14, -6]);
-  const subjectFilter = useMotionTemplate`drop-shadow(${shadowX}px ${shadowY}px 18px rgba(21, 24, 23, 0.24))`;
+  // Separate ambient shadow behind the cutout (avoids Chromium filter blur on 3D-transformed img)
+  const shadowX = useTransform(smoothX, [-1, 1], [18, -18]);
+  const shadowY = useTransform(smoothY, [-1, 1], [12, -8]);
 
   useEffect(() => {
     if (prefersReducedMotion || typeof window === 'undefined') return;
@@ -125,6 +123,13 @@ export function HeroPortrait3D({
 
           {/* 3D perspective stage strictly for the moving cutout portrait */}
           <div className="hero-portrait-subject-stage">
+            {!prefersReducedMotion && (
+              <motion.div
+                className="hero-portrait-shadow"
+                aria-hidden="true"
+                style={{ x: shadowX, y: shadowY }}
+              />
+            )}
             <motion.img
               src={src}
               alt={alt}
@@ -141,7 +146,6 @@ export function HeroPortrait3D({
                       rotateX,
                       rotateY,
                       scale: 1.07,
-                      filter: subjectFilter,
                     }
               }
             />
