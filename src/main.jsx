@@ -9,6 +9,7 @@ import { Skiper48 } from './components/ui/skiper-ui/skiper48';
 import { Reveal, RevealItem, RevealStagger } from './components/ui/scroll-reveal';
 import { HeroAvatar } from './components/ui/hero-avatar';
 import { SkiperGooeyFilterProvider } from './components/ui/skiper-ui/skiper64';
+import { ArchitectureDiagram } from './components/snaptalk-architecture';
 const Skiper19 = DemoSvgFollowScroll;
 import { ThemeProvider } from 'next-themes';
 import '../css/styles.css';
@@ -31,32 +32,6 @@ function Header() {
       </header>
       <Skiper19 />
     </>
-  );
-}
-
-function Diagram() {
-  return (
-    <div className="hero-diagram">
-      <svg viewBox="0 0 620 320" role="img" aria-label="Architecture diagram showing client, API, AI pipeline, and database" xmlns="http://www.w3.org/2000/svg">
-        <path className="diagram-line" d="M100 160H190M290 160H370M470 160H540M240 92V130M420 190V238" />
-        <rect className="node node-accent" x="20" y="130" width="80" height="60" rx="5" />
-        <text x="60" y="156">CLIENT</text>
-        <text x="60" y="175" className="node-sub">SnapTalk</text>
-        <rect className="node" x="190" y="130" width="100" height="60" rx="5" />
-        <text x="240" y="156">API</text>
-        <text x="240" y="175" className="node-sub">core service</text>
-        <rect className="node" x="370" y="130" width="100" height="60" rx="5" />
-        <text x="420" y="156">AI</text>
-        <text x="420" y="175" className="node-sub">pipeline</text>
-        <rect className="node node-accent" x="540" y="130" width="60" height="60" rx="5" />
-        <text x="570" y="165">DB</text>
-        <rect className="node" x="200" y="42" width="80" height="50" rx="5" />
-        <text x="240" y="71">QUEUE</text>
-        <rect className="node" x="380" y="238" width="80" height="50" rx="5" />
-        <text x="420" y="267">EVALS</text>
-      </svg>
-      <span className="diagram-caption">SnapTalk system sketch · backend, AI pipeline, data</span>
-    </div>
   );
 }
 
@@ -130,7 +105,7 @@ function Home() {
               <h3>SnapTalk</h3>
               <p className="role">Technical Co-Lead · Joint architecture ownership</p>
               <p>An AI-powered language learning platform with image-based vocabulary learning, flashcards, multilingual translation, pronunciation practice, and progress workflows.</p>
-              <p>I built the FastAPI backend and developed the computer vision pipeline using Qwen3-VL, Grounding DINO, and SAM2. Asynchronous AI and pronunciation jobs run through Celery, Redis, and PostgreSQL.</p>
+              <p>I built the FastAPI backend and developed the computer vision pipeline using Qwen2-VL, Grounding DINO, and SAM 2. Asynchronous AI and pronunciation jobs run through Celery, Redis, and PostgreSQL.</p>
               <div className="tags">
                 <span>FastAPI</span>
                 <span>Computer vision</span>
@@ -139,7 +114,7 @@ function Home() {
               </div>
               <a className="text-link" href="https://github.com/ahmedgaboelnaga/SnapTalk" target="_blank" rel="noreferrer">View SnapTalk on GitHub ↗</a>
             </div>
-            <Diagram />
+            <ArchitectureDiagram compact />
           </Reveal>
           <Reveal delay={0.05}>
             <Skiper48 />
@@ -273,16 +248,16 @@ function CaseStudy() {
             <div><p>As Technical Co-Lead, I share architecture ownership with the seven-person SnapTalk team. I built the FastAPI backend and developed the computer vision and asynchronous AI workflows.</p></div>
           </div>
         </Reveal>
-        <Reveal as="section" className="case-section container architecture-section">
+        <Reveal as="section" id="architecture" className="case-section container architecture-section">
           <p className="label">ARCHITECTURE</p>
-          <h2>Backend services coordinate the AI work.</h2>
-          <Diagram />
+          <h2>How requests move through SnapTalk.</h2>
+          <ArchitectureDiagram />
         </Reveal>
         <Reveal as="section" className="case-section container">
           <div className="case-grid">
             <div><p className="label">TECHNICAL DECISIONS</p><h2>Make AI work reliable enough to use.</h2></div>
             <div>
-              <p>Computer vision uses Qwen3-VL, Grounding DINO, and SAM2. Celery, Redis, and PostgreSQL support asynchronous AI and pronunciation jobs.</p>
+              <p>Computer vision uses Qwen2-VL, Grounding DINO, and SAM 2. Celery, Redis, and PostgreSQL support asynchronous AI and pronunciation jobs.</p>
               <p className="todo-note">TODO: Add verified trade-offs, deployment details, and evaluation results.</p>
             </div>
           </div>
