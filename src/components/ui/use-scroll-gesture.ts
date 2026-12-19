@@ -59,6 +59,8 @@ export function useScrollGesture(
     } else if ((zone === 'bye' || zone === 'below') && prev === 'hello') {
       trigger(hasLeftRef.current ? 'bye-again' : 'bye');
       hasLeftRef.current = true;
+    } else if (zone === 'above' && prev === 'hello' && hasLeftRef.current) {
+      trigger('bye-again');
     }
   });
 

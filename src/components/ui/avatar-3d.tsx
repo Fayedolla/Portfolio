@@ -1,9 +1,9 @@
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ContactShadows, useAnimations, useGLTF } from '@react-three/drei';
-import { AnimatePresence, motion } from 'framer-motion';
 import * as THREE from 'three';
 import { useScrollGesture, type ScrollGesture } from './use-scroll-gesture';
+import { HeroPortraitMessage } from './hero-portrait-message';
 
 /**
  * Editable config for the rigged 3D avatar (.glb).
@@ -129,6 +129,7 @@ function AvatarModel({ gesture, cycle }: { gesture: ScrollGesture; cycle: number
 
 export default function Avatar3D({ caption = 'Ahmed Fayed · Backend & AI' }: { caption?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const { gesture, cycle } = useScrollGesture(containerRef);
 
   useEffect(() => {
@@ -160,26 +161,9 @@ export default function Avatar3D({ caption = 'Ahmed Fayed · Backend & AI' }: { 
     <div ref={containerRef} className="hero-portrait-stage">
       <div className="hero-portrait-card">
         <div className="hero-portrait-backplate" aria-hidden="true" />
+        <HeroPortraitMessage targetRef={frameRef} gesture={gesture} cycle={cycle} text={bubbleText} />
 
-        <AnimatePresence mode="wait">
-          {gesture !== 'idle' && (
-            <motion.div
-              key={`${gesture}-${cycle}`}
-              className={`hero-portrait-bubble hero-portrait-bubble--${gesture}`}
-              role="status"
-              aria-live="polite"
-              initial={{ opacity: 0, scale: 0.78, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.84, y: -6 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            >
-              <span className="hero-portrait-bubble-text">{bubbleText}</span>
-              <span className="hero-portrait-bubble-tail" aria-hidden="true" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="hero-portrait-frame">
+        <div ref={frameRef} className="hero-portrait-frame">
           <Canvas
             className="hero-avatar-canvas"
             shadows

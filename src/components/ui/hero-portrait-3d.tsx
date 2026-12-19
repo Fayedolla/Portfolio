@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -8,6 +7,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useScrollGesture } from './use-scroll-gesture';
+import { HeroPortraitMessage } from './hero-portrait-message';
 
 type HeroPortrait3DProps = {
   restSrc?: string;
@@ -66,6 +66,7 @@ export function HeroPortrait3D({
   caption = 'Ahmed Fayed · Backend & AI',
 }: HeroPortrait3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { gesture, cycle } = useScrollGesture(containerRef, {
     ...PORTRAIT_3D_RIG.scrollZones,
@@ -130,26 +131,9 @@ export function HeroPortrait3D({
     <div ref={containerRef} className="hero-portrait-stage">
       <div className="hero-portrait-card">
         <div className="hero-portrait-backplate" aria-hidden="true" />
+        <HeroPortraitMessage targetRef={frameRef} gesture={gesture} cycle={cycle} text={bubbleText} />
 
-        <AnimatePresence mode="wait">
-          {gesture !== 'idle' && (
-            <motion.div
-              key={`${gesture}-${cycle}`}
-              className={`hero-portrait-bubble hero-portrait-bubble--${gesture}`}
-              role="status"
-              aria-live="polite"
-              initial={{ opacity: 0, scale: 0.78, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.84, y: -6 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            >
-              <span className="hero-portrait-bubble-text">{bubbleText}</span>
-              <span className="hero-portrait-bubble-tail" aria-hidden="true" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="hero-portrait-frame">
+        <div ref={frameRef} className="hero-portrait-frame">
           <svg
             className="hero-portrait-sparkles"
             viewBox="0 0 400 400"

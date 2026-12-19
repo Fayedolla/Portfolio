@@ -377,35 +377,58 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
 }
 
 /* Scroll-triggered speech bubble & waving ink hand */
+.hero-portrait-gooey-filter-provider {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
 .hero-portrait-bubble {
+  position: fixed;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(15.5rem, calc(100vw - 1.5rem));
+  pointer-events: none;
+  transform-origin: top right;
+}
+
+.hero-portrait-bubble-surface-group {
   position: absolute;
-  z-index: 6;
-  top: -1.15rem;
-  right: -0.65rem;
-  max-width: 15.5rem;
-  padding: 0.65rem 1rem;
-  border-radius: 1rem 1rem 1rem 0.25rem;
+  inset: 0;
+  filter: url(#SkiperGooeyFilter);
+}
+
+.hero-portrait-bubble-surface {
+  position: absolute;
+  inset: 0;
   border: 2px solid #151817;
+  border-radius: 1rem 1rem 1rem 0.25rem;
   background: #fffdf9;
+  box-shadow: 4px 4px 0 #151817;
+}
+
+.hero-portrait-bubble-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: min(15.5rem, calc(100vw - 1.5rem));
+  padding: 0.65rem 1rem;
   color: #151817;
   font: 700 0.85rem/1.25 var(--body);
   letter-spacing: -0.01em;
-  box-shadow: 4px 4px 0 #151817;
-  pointer-events: none;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .hero-portrait-bubble--bye,
 .hero-portrait-bubble--bye-again {
-  border-color: var(--accent);
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 85%, #151817);
+  --hero-portrait-bubble-outline: var(--accent);
 }
 
-:root[data-theme="dark"] .hero-portrait-bubble {
-  background: var(--surface);
-  color: var(--text);
+.hero-portrait-bubble--bye .hero-portrait-bubble-surface,
+.hero-portrait-bubble--bye-again .hero-portrait-bubble-surface {
   border-color: var(--accent);
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 55%, #000000);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 85%, #151817);
 }
 
 .hero-portrait-bubble-tail {
@@ -414,15 +437,32 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
   bottom: -0.52rem;
   width: 0.85rem;
   height: 0.85rem;
-  background: inherit;
-  border-right: 2px solid #151817;
-  border-bottom: 2px solid #151817;
+  border-right: 2px solid var(--hero-portrait-bubble-outline, #151817);
+  border-bottom: 2px solid var(--hero-portrait-bubble-outline, #151817);
+  background: #fffdf9;
   transform: rotate(45deg);
+}
+
+.hero-portrait-bubble--below .hero-portrait-bubble-tail {
+  top: -0.52rem;
+  bottom: auto;
+  transform: rotate(225deg);
+}
+
+:root[data-theme="dark"] .hero-portrait-bubble-surface {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 55%, #000000);
+}
+
+:root[data-theme="dark"] .hero-portrait-bubble-text {
+  color: var(--text);
 }
 
 .hero-portrait-bubble--bye .hero-portrait-bubble-tail,
 .hero-portrait-bubble--bye-again .hero-portrait-bubble-tail,
 :root[data-theme="dark"] .hero-portrait-bubble-tail {
+  background: var(--surface);
   border-right-color: var(--accent);
   border-bottom-color: var(--accent);
 }
@@ -436,9 +476,7 @@ body{background-image:linear-gradient(120deg,rgba(255,255,255,.06),transparent 4
     width: min(100%, 21rem);
   }
 
-  .hero-portrait-bubble {
-    top: -1.3rem;
-    right: 0.25rem;
+  .hero-portrait-bubble-text {
     font-size: 0.78rem;
     padding: 0.55rem 0.85rem;
   }

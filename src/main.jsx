@@ -8,6 +8,7 @@ import { TextBoxReveal } from './components/ui/skiper-ui/skiper70';
 import { Skiper48 } from './components/ui/skiper-ui/skiper48';
 import { Reveal, RevealItem, RevealStagger } from './components/ui/scroll-reveal';
 import { HeroAvatar } from './components/ui/hero-avatar';
+import { SkiperGooeyFilterProvider } from './components/ui/skiper-ui/skiper64';
 const Skiper19 = DemoSvgFollowScroll;
 import { ThemeProvider } from 'next-themes';
 import '../css/styles.css';
@@ -305,6 +306,7 @@ function App() {
 
 createRoot(document.getElementById('root')).render(
   <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
+    <SkiperGooeyFilterProvider />
     <MotionConfig reducedMotion="user">
       <App />
     </MotionConfig>
